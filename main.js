@@ -1,51 +1,46 @@
-const formulario = document.getElementById("formulario");
-const inombre = document.getElementById("nombre");
-const saludo = document.getElementById("saludo");
-const btnEliminar = document.getElementById('borrar');
-const usuarioC = document.getElementById('usuarioCreado');
+const formulario = document.getElementById('formulario_curso');
+const inputCurso = document.getElementById('curso');
+const inputProfesor = document.getElementById('profesor');
+const inputPrecio = document.getElementById('precio');
+const inputCiudad = document.getElementById('ciudad');
+const inputCupo = document.getElementById('cupo');
+const inputMensaje = document.getElementById('mensaje-curso');
 
 
-document.addEventListener('DOMContentLoaded',(e)=>{
-     const usuarioCreado = localStorage.getItem('usuario');
-    if (usuarioCreado) {
-        usuarioC.textContent = "Bienvenido de nuevo " + usuarioCreado;
-        
-    }
-    
-
-})
-
-
-formulario.addEventListener('submit',(e)=>{
+formulario_curso.addEventListener('submit',(e)=>{
     e.preventDefault();
-    const nombre= inombre.value.trim();
+    const curso = inputCurso.value.trim();
+    const cupo = inputCupo.value.trim();
+    const profesor = inputProfesor.value.trim();
+    const precio = inputPrecio.value.trim();
+    const ciudad = inputCiudad.value.trim();
 
-    if (nombre=="") {
-        alert("No sea bruto,llene el campo");
-        return;
-        
+    if (curso=="" || cupo=="" || profesor=="" || precio=="" || ciudad=="") {
+        alert("Por favor, rellene los campos ninguno puede estar vacio");
     }
 
-
-
-    localStorage.setItem('usuario', nombre);
-
-    saludo.textContent = "Bienvenido " + nombre;
-    inombre.value="";
-
-});
-document.addEventListener('DOMContentLoaded',(e)=>{
-    const usuarioGuardado = localStorage.getItem('usuario');
-    if (usuarioGuardado) {
-        saludo.textContent = "Bienvenido de nuevo " + usuarioGuardado;
-        
+    // en el ejercicio anterior era solo un valor. ahora estamos creando un ibjeto con varias caracteristicas con sus diferentes claves y valores
+    const nuevoCurso= {
+        nombre : curso,
+        profesor : profesor,
+        precio : precio,
+        ciudad : ciudad,
+        cupo : cupo
     }
-    
+
+    localStorage.setItem ('curso', JSON.stringify(nuevoCurso))
+
+    formulario.reset();
 
 });
-btnEliminar.addEventListener('click',()=>{
-localStorage.removeItem('usuario');
-saludo.textContent = "Bienvenido Usuario indefinido" ;
 
-});
-
+document.addEventListener("DOMContentLoaded",()=>{
+        const cursoCreado = localStorage.getItem('curso');
+        
+        if (cursoCreado) {
+           
+            // el JSON.parse se usa para convertir una cadena de texto a un objeto
+            const objetoCurso = JSON.parse(cursoCreado) 
+            inputMensaje.innerHTML='curso: ' + objetoCurso.nombre + '<br>' + 'profesor: ' + objetoCurso.profesor +  '<br>'+ 'precio: ' + objetoCurso.precio +  '<br>' +'ciudad: ' + objetoCurso.ciudad +  '<br>' + 'cupo: ' +objetoCurso.cupo  ;
+        }
+    });
