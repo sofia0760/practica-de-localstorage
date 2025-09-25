@@ -5,6 +5,7 @@ const inputPrecio = document.getElementById('precio');
 const inputCiudad = document.getElementById('ciudad');
 const inputCupo = document.getElementById('cupo');
 const inputMensaje = document.getElementById('mensaje-curso');
+const btnEliminar = document.getElementById('borrar');
 
 
 formulario_curso.addEventListener('submit',(e)=>{
@@ -44,3 +45,7 @@ document.addEventListener("DOMContentLoaded",()=>{
             inputMensaje.innerHTML='curso: ' + objetoCurso.nombre + '<br>' + 'profesor: ' + objetoCurso.profesor +  '<br>'+ 'precio: ' + objetoCurso.precio +  '<br>' +'ciudad: ' + objetoCurso.ciudad +  '<br>' + 'cupo: ' +objetoCurso.cupo  ;
         }
     });
+    btnEliminar.addEventListener('click',()=>{
+        localStorage.removeItem('curso'); 
+            inputMensaje.innerHTML=('curso eliminado exitosamente');  
+    })
